@@ -23,3 +23,6 @@ Não é necessária chave de API para este exemplo. Consulte os termos de uso da
 - Previsão de cinco dias.
 - Tema escuro e claro, com preferência salva no navegador.
 - Interface responsiva e mensagens de erro.
+
+## Autor
+Gabriel Augusto Camolezi
