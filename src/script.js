@@ -1,3 +1,17 @@
+import 'dotenv/config';
+
+function getRequiredEnv(name) {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`Variável de ambiente obrigatória ausente: ${name}`);
+  }
+  return value;
+}
+
+export const config = {
+  geminiApiKey: getRequiredEnv('GEMINI_API_KEY'),
+};
+
 const form = document.querySelector("#searchForm");
 const cityInput = document.querySelector("#cityInput");
 const searchButton = document.querySelector("#searchButton");
@@ -42,7 +56,7 @@ async function getJson(url) {
 }
 
 async function searchCity(city) {
-  const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+  const url = new URL(config.geminiApiKey);
   url.search = new URLSearchParams({
     name: city, count: "8", language: "pt", format: "json"
   });
@@ -56,7 +70,7 @@ async function searchCity(city) {
 }
 
 async function getWeather(place) {
-  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  const url = new URL(config.geminiApiKey);
   url.search = new URLSearchParams({
     latitude: place.latitude,
     longitude: place.longitude,
