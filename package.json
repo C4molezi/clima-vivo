@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "name": "ia-para-devs",
+  "version": "1.0.0",
+  "description": "Aplicação web responsiva para consultar o clima atual e a previsão dos próximos cinco dias pelo nome de uma cidade.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/C4molezi/clima-vivo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/C4molezi/clima-vivo/issues"
+  },
+  "homepage": "https://github.com/C4molezi/clima-vivo#readme"
+}
