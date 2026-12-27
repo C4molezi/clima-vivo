@@ -5,8 +5,8 @@ const browserGlobals = [
 
 const nodeGlobals = [
   "AbortController", "AbortSignal", "Date", "Map", "Number", "Object", "Promise",
-  "Set", "String", "URL", "URLSearchParams", "console", "process", "setTimeout",
-  "clearTimeout", "fetch"
+  "Response", "Set", "String", "URL", "URLSearchParams", "console", "process",
+  "setTimeout", "clearTimeout", "fetch"
 ];
 
 const globals = Object.fromEntries(

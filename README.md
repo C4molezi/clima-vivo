@@ -24,7 +24,7 @@ Aplicação web responsiva para consultar o clima atual, acompanhar a previsão 
 - Fetch API, Canvas API e Geolocation API.
 
 **Backend**
-- Node.js 20.11 ou superior.
+- Node.js 20.19 ou superior.
 - Express 5.
 - dotenv.
 
@@ -44,6 +44,7 @@ A consulta de qualidade do ar é opcional: caso o endpoint não esteja habilitad
     │   ├── logger.js
     │   ├── openweather.js
     │   ├── validation.js
+    │   ├── openweather.test.js
     │   └── validation.test.js
     ├── src/
     │   ├── index.html
@@ -69,7 +70,7 @@ A consulta de qualidade do ar é opcional: caso o endpoint não esteja habilitad
 
 ### Pré-requisitos
 
-- Node.js 20.11 ou superior.
+- Node.js 20.19 ou superior.
 - npm.
 - Uma chave de API da OpenWeatherMap.
 
@@ -140,7 +141,7 @@ Executar lint e testes em conjunto:
 
     npm run check
 
-O projeto inclui testes para validação de parâmetros, agrupamento por data local, previsão em intervalos regulares, formatação de fusos horários e conversões auxiliares. O GitHub Actions executa lint e testes em cada push ou pull request direcionado à branch principal.
+O projeto inclui testes para validação de parâmetros, agrupamento por data local, previsão em intervalos regulares, formatação de fusos horários e regressão do erro Forbidden. O GitHub Actions executa lint e testes em cada push ou pull request direcionado à branch principal.
 
 ## Segurança e confiabilidade
 

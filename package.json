@@ -8,13 +8,13 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test",
-    "lint": "npx --yes eslint@9.39.1 .",
-    "format": "npx --yes prettier@3.6.2 --write .",
-    "format:check": "npx --yes prettier@3.6.2 --check .",
+    "lint": "npx --yes eslint@10.17.0 .",
+    "format": "npx --yes prettier@3.10.3 --write .",
+    "format:check": "npx --yes prettier@3.10.3 --check .",
     "check": "npm run lint && npm test"
   },
   "engines": {
-    "node": ">=20.11.0"
+    "node": ">=20.19.0"
   },
   "keywords": [
     "weather",
