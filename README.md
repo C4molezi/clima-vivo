@@ -1,123 +1,163 @@
 # Clima Vivo 🌦️
 
-Aplicação web para consultar as condições meteorológicas de uma cidade e acompanhar a previsão dos próximos cinco dias. O projeto combina uma interface responsiva com um servidor Node.js que intermedeia as requisições à API da OpenWeatherMap.
+Aplicação web responsiva para consultar o clima atual, acompanhar a previsão em intervalos de três horas e visualizar a previsão diária dos próximos cinco dias. O projeto utiliza um backend Node.js para proteger a chave da OpenWeatherMap e centralizar as chamadas externas.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- Busca de cidades por nome, com identificação de estado e país.
-- Consulta do clima atual:
-  - temperatura e sensação térmica;
-  - condição do tempo;
-  - umidade relativa do ar;
-  - velocidade do vento;
-  - precipitação na última hora;
-  - nebulosidade.
-- Previsão dos próximos cinco dias, com temperaturas máximas e mínimas.
-- Temas claro e escuro, com preferência salva no navegador.
-- Interface responsiva e mensagens para estados de carregamento e erros.
-- Exibição das informações em português (Brasil).
+- Pesquisa de cidades com seleção quando existem resultados homônimos.
+- Clima atual: temperatura, sensação térmica e descrição meteorológica.
+- Indicadores de umidade, vento, rajadas, direção do vento, precipitação e nebulosidade.
+- Previsão em intervalos de três horas e gráfico de variação da temperatura.
+- Previsão diária de até cinco dias, agrupada pelo fuso horário do destino.
+- Consulta opcional da qualidade do ar.
+- Localização atual do usuário, mediante permissão do navegador.
+- Histórico de pesquisas e lista de cidades favoritas.
+- Temas claro e escuro, com preferência persistida no navegador.
+- Interface responsiva, mensagens acessíveis e tratamento de estados de carregamento.
+- Cancelamento de pesquisas anteriores e timeout nas requisições.
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 **Frontend**
-- HTML5
-- CSS3
-- JavaScript (Fetch API)
+- HTML5 e CSS3.
+- JavaScript com módulos ES.
+- Fetch API, Canvas API e Geolocation API.
 
 **Backend**
-- Node.js
-- Express
-- dotenv
+- Node.js 20.11 ou superior.
+- Express 5.
+- dotenv.
 
 **Serviço meteorológico**
-- [OpenWeatherMap Geocoding API](https://openweathermap.org/api/geocoding-api)
-- [OpenWeatherMap Current Weather API](https://openweathermap.org/current)
-- [OpenWeatherMap 5 Day / 3 Hour Forecast API](https://openweathermap.org/forecast5)
+- OpenWeatherMap Geocoding API.
+- OpenWeatherMap Current Weather API.
+- OpenWeatherMap 5 Day / 3 Hour Forecast API.
+- OpenWeatherMap Air Pollution API.
 
-A chave da OpenWeatherMap é utilizada exclusivamente no backend e não precisa ser exposta no código do navegador.
+A consulta de qualidade do ar é opcional: caso o endpoint não esteja habilitado para a chave utilizada, o restante da consulta meteorológica continua funcionando.
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
-```text
-clima-vivo/
-├── src/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── server.js
-└── README.md
-```
+    clima-vivo/
+    ├── server/
+    │   ├── app.js
+    │   ├── logger.js
+    │   ├── openweather.js
+    │   ├── validation.js
+    │   └── validation.test.js
+    ├── src/
+    │   ├── index.html
+    │   ├── style.css
+    │   └── js/
+    │       ├── api.js
+    │       ├── chart.js
+    │       ├── main.js
+    │       ├── storage.js
+    │       ├── ui.js
+    │       ├── weather.js
+    │       └── weather.test.js
+    ├── .env.example
+    ├── .gitignore
+    ├── .prettierrc.json
+    ├── eslint.config.js
+    ├── package.json
+    ├── package-lock.json
+    ├── server.js
+    └── README.md
 
-## 🚀 Como executar localmente
+## Como executar localmente
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org/) e npm instalados.
-- Uma chave de API da [OpenWeatherMap](https://openweathermap.org/api).
+- Node.js 20.11 ou superior.
+- npm.
+- Uma chave de API da OpenWeatherMap.
 
-### 1. Clone o repositório
+### 1. Clonar o repositório
 
-```bash
-git clone https://github.com/C4molezi/clima-vivo.git
-cd clima-vivo
-```
+    git clone https://github.com/C4molezi/clima-vivo.git
+    cd clima-vivo
 
-### 2. Instale as dependências
+### 2. Instalar as dependências
 
-```bash
-npm install
-```
+    npm ci
 
-### 3. Configure as variáveis de ambiente
+### 3. Configurar as variáveis de ambiente
 
-Crie um arquivo chamado `.env` na raiz do projeto, tomando `.env.example` como referência:
+Crie um arquivo .env na raiz, utilizando .env.example como referência:
 
-```env
-OPENWEATHER_API_KEY=sua_chave_de_api
-PORT=3000
-```
+    OPENWEATHER_API_KEY=sua_chave_de_api
+    PORT=3000
+    NODE_ENV=development
 
-Substitua `sua_chave_de_api` pela chave obtida na OpenWeatherMap. Não compartilhe nem envie o arquivo `.env` ao GitHub.
+A chave é utilizada exclusivamente pelo backend. Não a coloque em arquivos JavaScript do navegador nem faça commit do arquivo .env.
 
-### 4. Inicie a aplicação
+### 4. Iniciar a aplicação
 
-Para desenvolvimento, com reinicialização automática quando os arquivos do servidor mudarem:
+Modo de desenvolvimento, com reinicialização automática:
 
-```bash
-npm run dev
-```
+    npm run dev
 
-Para execução normal:
+Execução normal:
 
-```bash
-npm start
-```
+    npm start
 
-Acesse [http://localhost:3000](http://localhost:3000) no navegador.
+Acesse http://localhost:3000.
 
-## 🔌 Rotas da API local
+A Geolocation API do navegador normalmente exige HTTPS; localhost é tratado como contexto seguro pelos navegadores modernos.
 
-O servidor Express disponibiliza três endpoints:
+## Endpoints locais
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| GET | `/api/geocode?city={cidade}` | Pesquisa a cidade e retorna seus dados geográficos. |
-| GET | `/api/weather?lat={latitude}&lon={longitude}` | Consulta as condições meteorológicas atuais. |
-| GET | `/api/forecast?lat={latitude}&lon={longitude}` | Consulta a previsão para os próximos dias. |
+| GET | /api/health | Verifica se o servidor está ativo. |
+| GET | /api/geocode?city={cidade} | Retorna até cinco resultados geográficos. |
+| GET | /api/weather?lat={latitude}&lon={longitude} | Retorna o clima atual. |
+| GET | /api/forecast?lat={latitude}&lon={longitude} | Retorna a previsão de cinco dias em intervalos de três horas. |
+| GET | /api/air-quality?lat={latitude}&lon={longitude} | Retorna o índice de qualidade do ar. |
 
-As rotas de clima recebem latitude e longitude, obtidas a partir da pesquisa geográfica. O backend valida os parâmetros e trata respostas de erro do serviço externo.
+As rotas validam os parâmetros antes de consultar a OpenWeatherMap. Os erros são retornados em JSON com um código e uma mensagem apropriada.
 
-## 🔐 Segurança
+## Qualidade e testes
 
-- A chave da OpenWeatherMap deve permanecer em `.env`.
-- O arquivo `.env` e a pasta `node_modules/` estão no `.gitignore`.
-- Utilize `.env.example` apenas como modelo, sem inserir credenciais reais.
+Executar os testes automatizados:
 
-## 👨‍💻 Autor
+    npm test
+
+Executar o ESLint:
+
+    npm run lint
+
+Verificar a formatação:
+
+    npm run format:check
+
+Formatar os arquivos:
+
+    npm run format
+
+Executar lint e testes em conjunto:
+
+    npm run check
+
+O projeto inclui testes para validação de parâmetros, agrupamento por data local, previsão em intervalos regulares, formatação de fusos horários e conversões auxiliares. O GitHub Actions executa lint e testes em cada push ou pull request direcionado à branch principal.
+
+## Segurança e confiabilidade
+
+- A chave da OpenWeatherMap permanece no servidor.
+- O arquivo .env é ignorado pelo Git.
+- Respostas externas são lidas como texto e interpretadas como JSON somente quando possível.
+- Erros de autenticação, limite de requisições, indisponibilidade e timeout recebem tratamentos distintos.
+- As requisições externas possuem timeout de dez segundos.
+- As chamadas da interface possuem timeout de doze segundos.
+- A API local possui limite de 60 requisições por minuto por endereço IP.
+- O servidor aplica cabeçalhos de segurança, incluindo Content Security Policy.
+- Os dados externos são inseridos no DOM usando textContent e criação explícita de elementos.
+- Os logs são estruturados e não registram query strings nem a chave da API.
+
+O limitador de requisições é mantido em memória. Em uma implantação com múltiplas instâncias, substitua-o por um armazenamento compartilhado e configure corretamente a confiança em proxies reversos.
+
+## Autor
 
 **Gabriel Augusto Camolezi**
 
