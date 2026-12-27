@@ -3,7 +3,7 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0"
   },
-  "name": "ia-para-devs",
+  "name": "clima-vivo",
   "version": "1.0.0",
   "description": "Aplicação web responsiva para consultar o clima atual e a previsão dos próximos cinco dias pelo nome de uma cidade.",
   "main": "server.js",
@@ -17,7 +17,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/C4molezi/clima-vivo/issues"
