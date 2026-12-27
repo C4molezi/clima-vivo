@@ -1,24 +1,33 @@
 {
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0"
-  },
   "name": "clima-vivo",
   "version": "1.0.0",
-  "description": "Aplicação web responsiva para consultar o clima atual e a previsão dos próximos cinco dias pelo nome de uma cidade.",
+  "description": "Aplicação web responsiva para consultar o clima atual e a previsão do tempo.",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "lint": "npx --yes eslint@10.17.0 .",
+    "format": "npx --yes prettier@3.10.3 --write .",
+    "format:check": "npx --yes prettier@3.10.3 --check .",
+    "check": "npm run lint && npm test"
   },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "keywords": [
+    "weather",
+    "openweathermap",
+    "express",
+    "javascript"
+  ],
+  "author": "Gabriel Augusto Camolezi",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/C4molezi/clima-vivo.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
-  "type": "module",
   "bugs": {
     "url": "https://github.com/C4molezi/clima-vivo/issues"
   },
